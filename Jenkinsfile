@@ -3,23 +3,21 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Checkout') {
+        stage('Check Python') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Om-O7/Student-Result-CI.git'
+                bat '"C:\\Users\\ommal\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'py -m pip install pytest'
+                bat '"C:\\Users\\ommal\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'py -m pytest -v'
+                bat '"C:\\Users\\ommal\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pytest -v'
             }
         }
     }
@@ -28,9 +26,8 @@ pipeline {
         success {
             echo 'All unit tests passed successfully!'
         }
-
         failure {
-            echo 'Unit testing failed. Please fix the errors.'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
